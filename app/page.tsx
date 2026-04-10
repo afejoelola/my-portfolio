@@ -463,6 +463,30 @@ const skills = [
 
 const featuredProjects = [
   {
+    title: "TenantBase",
+    description:
+      "Track rent, manage tenants, and get automatic reminders. Built for Nigerian independent landlords.",
+    image: "/TenantBase.jpeg",
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS, nodejs, express, postresql, supabase",
+    ],
+    year: "2026",
+    demo: "https://tenantbase1.vercel.app",
+    code: null,
+  },
+  {
+    title: "Helix",
+    description:
+      "Post a job. HELIX matches you with a vetted specialist, manages the workflow, and guarantees delivery. Nigeria's managed freelance agency.",
+    image: "/Helix.png",
+    tech: ["Next.js", "React", "Tailwind CSS, railway, postgresql, supabase"],
+    year: "2026",
+    demo: "https://helix-beta.vercel.app",
+    code: null,
+  },
+  {
     title: "Sivar",
     description:
       "A modern web application built with cutting-edge frontend technologies, delivering a seamless and polished user experience.",
