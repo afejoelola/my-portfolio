@@ -369,7 +369,7 @@ const featuredProjects = [
     title: "TenantBase",
     description:
       "Track rent, manage tenants, and get automatic reminders. Built for Nigerian independent landlords.",
-    image: "/TenantBase.jpeg",
+    image: "/TenantBase.png",
     tech: [
       "Next.js",
       "React",
