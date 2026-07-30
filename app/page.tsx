@@ -7,20 +7,14 @@ import Link from "next/link";
 import {
   Github,
   Linkedin,
-  Twitter,
   Mail,
   ArrowRight,
   Download,
   Code,
   Palette,
   Zap,
-  Globe,
-  Server,
-  Cpu,
-  Sparkles,
   ExternalLink,
   ChevronRight,
-  Star,
 } from "lucide-react";
 import ThemeToggle from "./components/ThemeToggle";
 import FadeInSection from "./components/FadeInSection";
@@ -65,22 +59,18 @@ export default function Home() {
           <section className="hero">
             <div className="hero-content">
               <div className="badge-container">
-                <span className="badge">
-                  <Sparkles size={14} />
-                  Available for work
-                </span>
+                <span className="badge">Available for work</span>
               </div>
 
               <h1 className="title">
-                Creating digital
-                <span className="gradient-text"> experiences </span>
-                that matter
+                Building products,
+                <span className="gradient-text"> not just interfaces</span>
               </h1>
 
               <p className="subtitle">
-                I'm <span className="highlight">Joel Afe</span>, a frontend
-                developer passionate about building beautiful, functional web
-                applications.
+                I'm <span className="highlight">Joel Afe</span>, a full-stack
+                developer building production SaaS for the Nigerian market —
+                from solo idea to shipped, paying-customer product.
               </p>
 
               <div className="stats">
@@ -91,10 +81,6 @@ export default function Home() {
                 <div className="stat">
                   <span className="stat-number">15+</span>
                   <span className="stat-label">Projects</span>
-                </div>
-                <div className="stat">
-                  <span className="stat-number">10+</span>
-                  <span className="stat-label">Happy Clients</span>
                 </div>
               </div>
 
@@ -121,7 +107,7 @@ export default function Home() {
 
               <div className="social-links">
                 <a
-                  href="https://github.com/yourusername"
+                  href="https://github.com/afejoelola"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="social-icon"
@@ -130,22 +116,13 @@ export default function Home() {
                   <Github size={20} />
                 </a>
                 <a
-                  href="https://linkedin.com/in/yourusername"
+                  href="https://www.linkedin.com/in/afejoelola/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="social-icon"
                   aria-label="LinkedIn"
                 >
                   <Linkedin size={20} />
-                </a>
-                <a
-                  href="https://twitter.com/yourusername"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon"
-                  aria-label="Twitter"
-                >
-                  <Twitter size={20} />
                 </a>
                 <a
                   href="mailto:afejoelola@gmail.com"
@@ -161,7 +138,7 @@ export default function Home() {
               <div className="profile-card">
                 <div className="profile-image-wrapper">
                   <Image
-                    src="/images/profile.jpg"
+                    src="/profile.jpg"
                     alt="Joel Afe"
                     width={400}
                     height={400}
@@ -272,14 +249,16 @@ export default function Home() {
                     />
                     <div className="project-overlay">
                       <div className="project-links">
-                        <a
-                          href={project.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <ExternalLink size={18} />
-                          Live Demo
-                        </a>
+                        {project.demo && (
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink size={18} />
+                            Live Demo
+                          </a>
+                        )}
                         {project.code && (
                           <a
                             href={project.code}
@@ -314,84 +293,8 @@ export default function Home() {
           </section>
         </FadeInSection>
 
-        {/* Testimonials Section */}
-        <FadeInSection direction="up" delay={600}>
-          <section className="testimonials">
-            <h2 className="section-title">
-              What <span className="gradient-text">people say</span>
-            </h2>
-
-            <div className="testimonials-carousel">
-              {testimonials.map((testimonial, index) => (
-                <div key={index} className="testimonial-card">
-                  <div className="quote">"</div>
-                  <p className="testimonial-text">{testimonial.text}</p>
-                  <div className="testimonial-author">
-                    <Image
-                      src={testimonial.avatar}
-                      alt={testimonial.name}
-                      width={48}
-                      height={48}
-                      className="author-avatar"
-                    />
-                    <div>
-                      <h4>{testimonial.name}</h4>
-                      <p>{testimonial.role}</p>
-                    </div>
-                  </div>
-                  <div className="testimonial-rating">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={14} fill="currentColor" />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        </FadeInSection>
-
-        {/* Current Work Section */}
-        <FadeInSection direction="up" delay={800}>
-          <section className="current-work">
-            <div className="work-card">
-              <div className="work-content">
-                <span className="badge pulse">
-                  <Zap size={14} />
-                  Currently Building
-                </span>
-                <h2>Something exciting</h2>
-                <p>
-                  Working on an AI-powered developer tool that helps teams write
-                  better code faster. Launching soon.
-                </p>
-                <div className="work-stats">
-                  <div className="work-stat">
-                    <Cpu size={20} />
-                    <span>3 months in development</span>
-                  </div>
-                  <div className="work-stat">
-                    <Server size={20} />
-                    <span>Private beta</span>
-                  </div>
-                </div>
-              </div>
-              <div className="work-preview">
-                <div className="preview-grid">
-                  {[...Array(9)].map((_, i) => (
-                    <div
-                      key={i}
-                      className="preview-cell"
-                      style={{ animationDelay: `${i * 0.1}s` }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        </FadeInSection>
-
         {/* Contact Section */}
-        <FadeInSection direction="up" delay={1000}>
+        <FadeInSection direction="up" delay={600}>
           <section className="contact-cta">
             <div className="contact-card">
               <h2>Ready to create something amazing?</h2>
@@ -509,17 +412,17 @@ const featuredProjects = [
   {
     title: "CheckMark",
     description:
-      "School attendance application with dedicated mobile and PC admin dashboards built with a dark teal and off-white brand palette.",
+      "Biometric and geolocation-based attendance system for Lead City University's Faculty of Engineering, with dedicated mobile and admin dashboards built on a dark teal and off-white palette.",
     image: "/CheckMark Logo.jpeg",
-    tech: ["React", "Next.js", "Tailwind CSS"],
+    tech: ["React", "Next.js", "Supabase Realtime", "WebAuthn"],
     year: "2024",
-    demo: "https://demo.com",
+    demo: null,
     code: null,
   },
   {
     title: "Quiz App",
     description:
-      "A interactive quiz application with a modern UI and smooth animations.",
+      "An interactive quiz application with a modern UI and smooth animations.",
     image: "/Quiz App.png",
     tech: ["React", "Tailwind CSS"],
     year: "2024",
@@ -529,7 +432,7 @@ const featuredProjects = [
   {
     title: "Task flow",
     description:
-      "School attendance application with dedicated mobile and PC admin dashboards built with a dark teal and off-white brand palette.",
+      "A lightweight to-do list app for organizing daily tasks, with a clean, distraction-free interface.",
     image: "/Taskflow1.png",
     tech: ["React", "Next.js", "Tailwind CSS"],
     year: "2024",
@@ -539,7 +442,7 @@ const featuredProjects = [
   {
     title: "Smart Chef",
     description:
-      "School attendance application with dedicated mobile and PC admin dashboards built with a dark teal and off-white brand palette.",
+      "A recipe and cooking assistant app that helps users find and follow recipes through a simple, guided UI.",
     image: "/SmartChef Logo true.png",
     tech: ["React", "Next.js", "Tailwind CSS"],
     year: "2024",
@@ -554,26 +457,5 @@ const featuredProjects = [
     year: "2024",
     demo: "https://my-portfolio-zeta-neon-27.vercel.app",
     code: null,
-  },
-];
-
-const testimonials = [
-  {
-    text: "One of the most talented developers I've worked with. Delivered beyond expectations.",
-    name: "Jane Smith",
-    role: "CEO, TechStart",
-    avatar: "/images/avatars/jane.jpg",
-  },
-  {
-    text: "Incredible attention to detail and a true problem solver. Would work with again.",
-    name: "John Doe",
-    role: "Product Lead, InnovateCo",
-    avatar: "/images/avatars/john.jpg",
-  },
-  {
-    text: "Brought our vision to life with creative solutions and clean code.",
-    name: "Sarah Johnson",
-    role: "Founder, DesignStudio",
-    avatar: "/images/avatars/sarah.jpg",
   },
 ];
